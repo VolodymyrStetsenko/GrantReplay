@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AuthorityLens Replay · Volodymyr Stetsenko</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="14" cy="18" r="11"/><circle cx="22" cy="18" r="11"/><path d="M18 12v12"/></svg>AuthorityLens <span>Replay</span></div>
+<a href="https://github.com/VolodymyrStetsenko/agent-authority-lab">Source ↗</a></div></header>
+<main class="wrap">
+<div class="intro"><div><small>AGENT AUTHORITY LAB &nbsp; / &nbsp; 01</small><h1>What changed after approval?</h1>
+<p>Compare a proposed action with the approval and current policy. All examples run locally.</p></div>
+<button id="download">↓ Export replay</button></div>
+<section class="toolbar"><label for="scenario">Scenario</label><select id="scenario"></select><button id="reset">Reset</button><span id="kind"></span></section>
+<div class="grid">
+<section class="panel">
+<div class="top"><h2>Action comparison</h2><span id="count"></span></div>
+<div class="row labels"><span>FIELD</span><span>APPROVED</span><span>PROPOSED ✎</span></div>
+<div id="fields"></div>
+<details open><summary>Policy &amp; grant</summary><div id="context"></div></details>
+</section>
+<section class="panel"><div id="result" aria-live="polite"><small>FULL POLICY</small><strong id="decision"></strong><p id="why"></p></div>
+<div class="top"><h2>Control experiment</h2><button id="restore">Enable all</button></div>
+<p class="hint">Toggle checks to simulate a different policy. The full decision stays visible.</p>
+<div id="checks"></div><div class="sim" aria-live="polite">Simulated decision <b id="sim"></b></div>
+</section>
+</div>
+<section class="panel study"><small>EXPERIMENT &nbsp; / &nbsp; 02</small><h2>Would your tests notice a missing check?</h2>
+<p>Run all 64 control combinations on the fixed examples. Add a grant whose recipient was delisted after approval.</p>
+<label><input type="checkbox" id="delisted" checked> Include delisting case</label>
+<div id="stats" aria-live="polite"></div><div id="matrix"></div>
+<p class="hint">Each tile represents one policy. Its number counts missed denials. Select a tile to try that policy above.</p></section>
+<footer>Volodymyr Stetsenko · Synthetic cases only · No identity verification or execution</footer>
+</main>
+<script type="module">/* MODULE */</script>
+</body></html>

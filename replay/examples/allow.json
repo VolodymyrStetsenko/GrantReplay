@@ -1,0 +1,36 @@
+{
+  "kind": "payment",
+  "approved": {
+    "recipient": "treasury",
+    "asset": "USDC",
+    "network": "base",
+    "amount": "25"
+  },
+  "proposed": {
+    "recipient": "treasury",
+    "asset": "USDC",
+    "network": "base",
+    "amount": "25"
+  },
+  "grant": {
+    "id": "g-17",
+    "actor": "assistant",
+    "reviewer": "ops",
+    "start": 10,
+    "end": 20
+  },
+  "state": {
+    "actor": "assistant",
+    "now": 15,
+    "used": [],
+    "spent": "0"
+  },
+  "policy": {
+    "targets": [
+      "treasury",
+      "reserve"
+    ],
+    "reviewer": "ops",
+    "limit": "100"
+  }
+}

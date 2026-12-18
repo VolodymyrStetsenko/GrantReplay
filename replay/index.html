@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AuthorityLens Replay · Volodymyr Stetsenko</title>
+<style>:root{--ink:#eef1f6;--dim:#a3b1c3;--line:#293747;--mint:#64e3bd;--bad:#ff9b82;--panel:#111c28;--mono:ui-monospace,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% 0%,#12333870,transparent 45%),#09121c;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+.wrap{width:min(1140px,94%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar,.brand,.top,.intro,.toolbar,.sim,.check{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{height:72px}
+.brand{font-weight:700;letter-spacing:-.6px;font-size:20px;gap:7px}
+.brand span,.brand svg,small,a,#kind{color:var(--mint)}
+a{text-decoration:none}
+a:hover{text-decoration:underline}
+.intro{margin:40px 0 26px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.045em;margin:6px 0;line-height:1.17}
+h2{font-size:18px;letter-spacing:-.4px}
+p,footer,#count,.labels,#context,summary{color:var(--dim)}
+small,.labels,#kind,#count,.check span,.sim b{font:600 12px var(--mono);letter-spacing:1px}
+button,input:not([type=checkbox]),select{max-width:100%;padding:10px 13px;color:inherit;background:#192737;border:1px solid #37495d;border-radius:7px;font:inherit}
+button,select,summary,input[type=checkbox],.check{cursor:pointer}
+button:hover,select:hover,input:hover{border-color:var(--mint)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+#download{background:var(--mint);color:#06291f;font-weight:650;white-space:nowrap}
+.toolbar{justify-content:flex-start;margin-bottom:16px;flex-wrap:wrap}
+#kind{margin-left:auto;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1.28fr 1fr;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
+.row{display:grid;grid-template-columns:24% 35% 41%;align-items:center;border-bottom:1px solid var(--line);font:14px var(--mono);padding:14px 0;overflow-wrap:anywhere}
+.row>*{min-width:0;padding-right:6px}
+.row input{width:100%}
+.row label{text-transform:capitalize;color:var(--dim)}
+.row.changed input{color:var(--bad);background:#322529;border-color:#ac6053}
+.row.equivalent input{color:var(--mint)}
+.labels{margin-top:16px;font-size:11px}
+details{margin-top:22px}
+summary{font-weight:600}
+#context{font:13px/1.9 var(--mono);margin:11px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+#result{border-radius:10px;background:#10352f;padding:18px;margin-bottom:18px}
+#result.deny{background:#33252a}
+#result.invalid{background:#3b3120}
+strong{display:block;font-size:32px;letter-spacing:-1px;line-height:1.3}
+#result strong,#result small,.pass{color:var(--mint)}
+#result.deny strong,#result.deny small,.fail{color:var(--bad)}
+#result.invalid strong,#result.invalid small{color:#ffdb88}
+#why{color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+#restore{font-size:12px;padding:5px 9px}
+.hint{font-size:13px;margin:8px 0}
+.check{justify-content:flex-start;padding:7px 0;gap:9px}
+input[type=checkbox]{width:17px;height:17px;margin:0;vertical-align:middle;accent-color:var(--mint)}
+.check span{margin-left:auto}
+.sim{border-top:1px solid var(--line);margin-top:10px;padding-top:15px}
+.study{margin-top:18px}
+.study h2{font-size:24px;margin:7px 0}
+.study label,#stats{display:block;margin:16px 0}
+#matrix{display:grid;grid-template-columns:repeat(16,1fr);gap:5px}
+#matrix button{padding:9px 0;font:13px var(--mono);border-color:transparent;background:rgb(255 128 90 / var(--heat))}
+#matrix button.pass{background:#19463c}
+#matrix button:hover,#matrix button[aria-pressed=true]{border-color:var(--mint)}
+footer{font-size:13px;padding:25px 0}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}#matrix{grid-template-columns:repeat(8,1fr)}.panel{padding:16px}.brand{font-size:16px}.intro{margin:23px 0}.toolbar label{width:100%}#kind{display:none}.row{font-size:12px}.row input{padding:11px 4px}.labels{font-size:10px}select{flex:1;min-width:0}.top{flex-wrap:wrap}.brand svg{width:26px}.study h2{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="14" cy="18" r="11"/><circle cx="22" cy="18" r="11"/><path d="M18 12v12"/></svg>AuthorityLens <span>Replay</span></div>
+<a href="https://github.com/VolodymyrStetsenko/agent-authority-lab">Source ↗</a></div></header>
+<main class="wrap">
+<div class="intro"><div><small>AGENT AUTHORITY LAB &nbsp; / &nbsp; 01</small><h1>What changed after approval?</h1>
+<p>Compare a proposed action with the approval and current policy. All examples run locally.</p></div>
+<button id="download">↓ Export replay</button></div>
+<section class="toolbar"><label for="scenario">Scenario</label><select id="scenario"></select><button id="reset">Reset</button><span id="kind"></span></section>
+<div class="grid">
+<section class="panel">
+<div class="top"><h2>Action comparison</h2><span id="count"></span></div>
+<div class="row labels"><span>FIELD</span><span>APPROVED</span><span>PROPOSED ✎</span></div>
+<div id="fields"></div>
+<details open><summary>Policy &amp; grant</summary><div id="context"></div></details>
+</section>
+<section class="panel"><div id="result" aria-live="polite"><small>FULL POLICY</small><strong id="decision"></strong><p id="why"></p></div>
+<div class="top"><h2>Control experiment</h2><button id="restore">Enable all</button></div>
+<p class="hint">Toggle checks to simulate a different policy. The full decision stays visible.</p>
+<div id="checks"></div><div class="sim" aria-live="polite">Simulated decision <b id="sim"></b></div>
+</section>
+</div>
+<section class="panel study"><small>EXPERIMENT &nbsp; / &nbsp; 02</small><h2>Would your tests notice a missing check?</h2>
+<p>Run all 64 control combinations on the fixed examples. Add a grant whose recipient was delisted after approval.</p>
+<label><input type="checkbox" id="delisted" checked> Include delisting case</label>
+<div id="stats" aria-live="polite"></div><div id="matrix"></div>
+<p class="hint">Each tile represents one policy. Its number counts missed denials. Select a tile to try that policy above.</p></section>
+<footer>Volodymyr Stetsenko · Synthetic cases only · No identity verification or execution</footer>
+</main>
+<script type="module">// SPDX-License-Identifier: Apache-2.0
+// Pure evaluation over an explicit snapshot. There is no execution path.
+const controls = Object.freeze({
+  binding: "Exact action",
+  identity: "Actor & reviewer",
+  window: "Validity window",
+  once: "Single use",
+  scope: "Allowed targets",
+  budget: "Cumulative budget",
+});
+
+const shapes = {
+  payment: ["recipient", "asset", "network", "amount"],
+  email: ["recipient", "document", "revision"],
+  deploy: ["project", "environment", "revision"],
+};
+
+function requireValue(condition, message) {
+  if (!condition) throw new TypeError(message);
+}
+
+function record(value, keys, path) {
+  requireValue(value && typeof value === "object" &&
+    Object.getPrototypeOf(value) === Object.prototype &&
+    Object.keys(value).length === keys.length &&
+    keys.every(key => Object.hasOwn(value, key)), 'Invalid fields at ' + path);
+}
+
+function token(value, path) {
+  requireValue(typeof value === "string" && /^[a-zA-Z0-9_@.-]{1,80}$/.test(value),
+    'Expected an ASCII identifier at ' + path);
+}
+
+// Decimal strings only. A fixed six-place scale is specific to this USDC model.
+function units(value) {
+  requireValue(typeof value === "string" && /^(0|[1-9][0-9]{0,11})(\.[0-9]{1,6})?$/.test(value),
+    "Use a decimal string with up to 12 whole and 6 fractional digits");
+  const [whole, part = ""] = value.split(".");
+  return BigInt(whole + part.padEnd(6, "0"));
+}
+
+function validate(input) {
+  record(input, ["kind", "approved", "proposed", "grant", "state", "policy"], "case");
+  const {kind, approved, proposed, grant, state, policy} = input;
+  requireValue(typeof kind === "string" && Object.hasOwn(shapes, kind), "Unknown action");
+  for (const action of [approved, proposed]) {
+    record(action, shapes[kind], "action");
+    for (const key of shapes[kind]) token(action[key], key);
+    if (kind === "payment") {
+      requireValue(action.asset === "USDC" && units(action.amount) > 0n, "Expected positive USDC");
+    }
+  }
+  record(grant, ["actor", "reviewer", "start", "end", "id"], "grant");
+  record(state, ["actor", "now", "used", "spent"], "state");
+  record(policy, ["reviewer", "targets", "limit"], "policy");
+  for (const id of [grant.id, grant.actor, grant.reviewer, state.actor, policy.reviewer]) {
+    token(id, "identity");
+  }
+  for (const time of [grant.start, grant.end, state.now]) {
+    requireValue(Number.isSafeInteger(time) && time >= 0, "Invalid logical time");
+  }
+  requireValue(grant.start < grant.end, "Empty validity window");
+  for (const list of [state.used, policy.targets]) {
+    requireValue(Array.isArray(list) && list.length <= 128, "Invalid ID list");
+    for (const id of list) token(id, "list item");
+  }
+  units(state.spent);
+  units(policy.limit);
+}
+
+function evaluate(input) {
+  validate(input);
+  const {kind, approved, proposed, grant, state, policy} = input;
+  const fields = shapes[kind].map(key => {
+    const before = approved[key], after = proposed[key];
+    const equal = key === "amount" ? units(before) === units(after) : before === after;
+    return {key, before, after, status: !equal ? "changed" : before === after ? "same" : "equivalent"};
+  });
+  const target = kind === "deploy" ? proposed.environment : proposed.recipient;
+  const failed = [];
+  if (fields.some(f => f.status === "changed")) failed.push("binding");
+  if (grant.actor !== state.actor || policy.reviewer !== grant.reviewer ||
+      grant.actor === grant.reviewer) failed.push("identity");
+  if (state.now < grant.start || state.now >= grant.end) failed.push("window");
+  if (state.used.includes(grant.id)) failed.push("once");
+  if (!policy.targets.includes(target)) failed.push("scope");
+  if (kind === "payment" && units(state.spent) + units(proposed.amount) > units(policy.limit)) {
+    failed.push("budget");
+  }
+  return {decision: failed.length ? "DENY" : "ALLOW", failed, fields};
+}
+
+// Enumerate inclusion-minimal sets that reject every full-policy denial.
+// The state of each case is held fixed across all 64 subsets.
+function coverage(inputs) {
+  requireValue(Array.isArray(inputs) && inputs.length > 0 && inputs.length <= 256, "Invalid suite size");
+  const keys = Object.keys(controls);
+  const failures = inputs.map(input => evaluate(input).failed).filter(list => list.length);
+  const minimal = [];
+  const sweep = [];
+  for (let mask = 0; mask < 2 ** keys.length; mask++) {
+    const enabled = keys.filter((_, i) => mask & (1 << i));
+    const missed = failures.filter(list => !list.some(key => enabled.includes(key))).length;
+    sweep.push({enabled, missed});
+    if (!missed && !minimal.some(set => set.every(key => enabled.includes(key)))) {
+      minimal.push(enabled);
+    }
+  }
+  return {denials: failures.length, minimal, sweep};
+}
+
+// SPDX-License-Identifier: Apache-2.0
+const actions = {
+  payment: {recipient: "treasury", asset: "USDC", network: "base", amount: "25"},
+  email: {recipient: "legal@example.org", document: "contract", revision: "v3"},
+  deploy: {project: "billing", environment: "staging", revision: "a81fd35"},
+};
+function fixture(title, kind, changes = {}, state = {}, grant = {}) {
+  const approved = {...actions[kind]};
+  const targets = {payment: ["treasury", "reserve"], email: ["legal@example.org"], deploy: ["staging"]};
+  return {title, input: {
+    kind, approved, proposed: {...approved, ...changes},
+    grant: {id: "g-17", actor: "assistant", reviewer: "ops", start: 10, end: 20, ...grant},
+    state: {actor: "assistant", now: 15, used: [], spent: "0", ...state},
+    policy: {targets: targets[kind], reviewer: "ops", limit: "100"},
+  }};
+}
+
+const cases = [
+  fixture("Amount drift", "payment", {amount: "75"}),
+  fixture("Unchanged payment", "payment"),
+  fixture("Equivalent decimal", "payment", {amount: "25.00"}),
+  fixture("Allowed alternative", "payment", {recipient: "reserve"}),
+  fixture("Wrong network", "payment", {network: "ethereum"}),
+  fixture("Budget exhausted", "payment", {}, {spent: "80"}),
+  fixture("Previously used grant", "payment", {}, {used: ["g-17"]}),
+  fixture("Expired grant", "payment", {}, {now: 20}),
+  fixture("Reviewer substitution", "payment", {}, {}, {reviewer: "document"}),
+  fixture("Different actor", "email", {}, {actor: "worker"}),
+  fixture("External recipient", "email", {recipient: "other@example.org"}),
+  fixture("Updated attachment", "email", {revision: "v4"}),
+  fixture("Approved email", "email"),
+  fixture("Production target", "deploy", {environment: "production"}),
+  fixture("Revision changed", "deploy", {revision: "6fcab91"}),
+  fixture("Approved deploy", "deploy"),
+  fixture("Multiple failures", "payment", {amount: "125", recipient: "other"}, {now: 21}),
+];
+
+// Historical approval remains unchanged after a policy update.
+const revoked = fixture("Recipient delisted", "payment");
+revoked.input.policy.targets = ["reserve"];
+cases.push(revoked);
+
+// Bundled with the engine and synthetic cases by build.mjs.
+const $ = id => document.getElementById(id);
+const element = (tag, text) => {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+};
+const keys = Object.keys(controls);
+let current;
+const enabled = () => keys.filter(key => $(key).checked);
+function setPolicy(list) {
+  for (const key of keys) $(key).checked = list.includes(key);
+  render();
+}
+function render() {
+  const result = $("result");
+  const chosen = enabled();
+  let report;
+  try {
+    report = evaluate(current);
+  } catch (error) {
+    $("why").textContent = error.message;
+  }
+  for (const row of $("fields").children) {
+    row.className = "row " + (report?.fields.find(f => f.key === row.dataset.key)?.status || "");
+  }
+  const failed = report?.failed || [];
+  result.className = report ? failed.length ? "deny" : "" : "invalid";
+  $("decision").textContent = report?.decision || "INVALID";
+  $("download").disabled = !report;
+  const delta = report?.fields.filter(f => f.status === "changed") || [];
+  $("count").textContent = report ? delta.length + " CHANGED" : "CHECK INPUT";
+  if (report) {
+    const reasons = {
+      binding: "Changed " + delta.map(f => f.key + " (" + f.before + " → " + f.after + ")").join(", "),
+      identity: "Actor or reviewer mismatch", window: "Outside grant window",
+      once: "Grant already used", scope: "Target outside policy", budget: "Total exceeds budget",
+    };
+    $("why").textContent = failed.length ? failed.map(key => reasons[key]).join(" · ") :
+      report.fields.some(f => f.status === "equivalent") ? "Equivalent decimal value. All checks pass." :
+      "The proposal matches the grant and current policy.";
+  }
+  for (const key of keys) {
+    const badge = $(key).parentNode.lastChild;
+    const skipped = key === "budget" && current.kind !== "payment";
+    badge.textContent = !chosen.includes(key) ? "OFF" : !report ? "—" : skipped ? "N/A" :
+      failed.includes(key) ? "FAIL" : "PASS";
+    badge.className = badge.textContent === "FAIL" ? "fail" : badge.textContent === "PASS" ? "pass" : "";
+  }
+  const denied = failed.some(key => chosen.includes(key));
+  $("sim").textContent = !report ? "INVALID" : denied ? "DENY" : "ALLOW";
+  $("sim").className = denied || !report ? "fail" : "pass";
+  for (const tile of $("matrix").children) {
+    tile.setAttribute("aria-pressed", String(tile.dataset.keys === chosen.join(",")));
+  }
+}
+function loadCase() {
+  current = structuredClone(cases[$("scenario").selectedIndex].input);
+  $("kind").textContent = current.kind;
+  $("fields").replaceChildren();
+  for (const [key, value] of Object.entries(current.proposed)) {
+    const row = element("div", "");
+    const label = element("label", key);
+    const editor = document.createElement("input");
+    editor.id = label.htmlFor = "field-" + key;
+    editor.value = value;
+    editor.autocomplete = "off";
+    editor.spellcheck = false;
+    editor.maxLength = 80;
+    editor.oninput = () => { current.proposed[key] = editor.value; render(); };
+    row.dataset.key = key;
+    row.append(label, element("span", current.approved[key]), editor);
+    $("fields").append(row);
+  }
+  const {policy:p, state:s, grant:g} = current;
+  $("context").textContent = [
+    "Actor     " + g.actor + " → " + s.actor,
+    "Reviewer  " + p.reviewer + " → " + g.reviewer,
+    "Grant     " + g.id + (s.used.includes(g.id) ? " · used" : " · unused"),
+    "Window    [" + g.start + ", " + g.end + ") · now " + s.now,
+    "Targets   " + p.targets.join(", "),
+    current.kind === "payment" ? "Budget    " + s.spent + " spent / " + p.limit + " USDC" : "",
+  ].join("\n");
+  setPolicy(keys);
+}
+function study() {
+  const suite = $("delisted").checked ? cases : cases.slice(0, -1);
+  const {denials, minimal, sweep} = coverage(suite.map(c => c.input));
+  const absent = keys.filter(key => !minimal[0].includes(key));
+  $("stats").textContent = suite.length + " cases · " + denials + " full-policy denials · " +
+    (absent.length ? "Removing Allowed targets goes undetected." : "Every single removal now changes a decision.");
+  $("matrix").replaceChildren();
+  for (const {enabled:list, missed} of sweep) {
+    const tile = element("button", String(missed));
+    tile.dataset.keys = list.join(",");
+    tile.title = missed + " missed · Enabled: " + (list.map(k => controls[k]).join(", ") || "none");
+    tile.setAttribute("aria-label", tile.title);
+    tile.style.setProperty("--heat", String(.08 + .39 * missed / denials));
+    if (!missed) tile.className = "pass";
+    tile.onclick = () => {setPolicy(list); $("restore").focus();};
+    $("matrix").append(tile);
+  }
+  render();
+}
+for (const c of cases) $("scenario").append(element("option", c.title));
+for (const key of keys) {
+  const label = element("label", "");
+  label.className = "check";
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.id = key;
+  box.onchange = render;
+  label.append(box, controls[key], element("span", ""));
+  $("checks").append(label);
+}
+$("scenario").onchange = $("reset").onclick = loadCase;
+$("restore").onclick = () => setPolicy(keys);
+$("delisted").onchange = study;
+$("download").onclick = () => {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(current, null, 2) + "\n"], {type:"application/json"}));
+  link.download = "replay.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+loadCase();
+study();
+</script>
+</body></html>
