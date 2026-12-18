@@ -8,7 +8,7 @@
 
 ![An approved 25 USDC becomes 75 USDC. The payment fits the budget but fails exact approval.](docs/experiment.svg)
 
-**[Download the offline playground](https://github.com/VolodymyrStetsenko/agent-authority-lab/raw/main/replay/index.html)** · [Experiment](docs/experiment.md) · [Input reference](docs/reference.md) · [Research](docs/research.md) · [Security](SECURITY.md)
+**[Download the offline playground (first build)](https://github.com/VolodymyrStetsenko/agent-authority-lab/raw/ba489835d8c421a9ffe93018337c10db932a831d/replay/index.html)** · [Experiment](docs/experiment.md) · [Input reference](docs/reference.md) · [Research](docs/research.md) · [Security](SECURITY.md)
 
 Open the downloaded HTML in a modern browser. Everything runs locally. No wallet, account, model or server is involved.
 

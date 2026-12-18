@@ -81,3 +81,37 @@ test("duplicate keys including escaped forms", () => {
   assert.throws(() => parseCase('{"grant":{"id":"1","\\u0069d":"2"}}'), /Duplicate/);
   assert.deepEqual(parseCase(JSON.stringify(inputs)), inputs);
 });
+
+test("published counts follow independently from the fixture expectations", () => {
+  for (const n of [17, 18]) {
+    const {sweep} = coverage(inputs.slice(0, n));
+    assert.equal(sweep.filter(item => item.missed === 0).length, n === 17 ? 2 : 1);
+    for (const {enabled, missed} of sweep) {
+      const predicted = expected.slice(0, n).filter(row =>
+        row && !row.split(" ").some(id => enabled.includes(id)));
+      assert.equal(missed, predicted.length);
+    }
+  }
+});
+
+test("user-provided suite goes through CLI validation", async () => {
+  const {mkdtempSync, writeFileSync, rmSync} = await import("node:fs");
+  const {tmpdir} = await import("node:os");
+  const {join} = await import("node:path");
+  const dir = mkdtempSync(join(tmpdir(), "replay-"));
+  try {
+    const path = join(dir, "suite.json");
+    const run = () => spawnSync(process.execPath, ["replay/cli.mjs", "--coverage", path],
+      {encoding: "utf8"});
+    writeFileSync(path, JSON.stringify(inputs));
+    const report = run();
+    assert.equal(report.status, 0);
+    assert.deepEqual(JSON.parse(report.stdout), coverage(inputs));
+    for (const bad of ["[]", "null", " ".repeat(65537), "[{}]"]) {
+      writeFileSync(path, bad);
+      assert.equal(run().status, 2);
+    }
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
+});
