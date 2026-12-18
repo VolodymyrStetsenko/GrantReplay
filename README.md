@@ -1,97 +1,55 @@
-# Agent Authority Lab
+# AuthorityLens Replay
 
 [![CI](https://github.com/VolodymyrStetsenko/agent-authority-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/VolodymyrStetsenko/agent-authority-lab/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.1.0-111111)](pyproject.toml)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Apache License 2.0](https://img.shields.io/badge/license-Apache_2.0-64e3bd)](LICENSE)
+[![Offline](https://img.shields.io/badge/runtime_dependencies-0-64e3bd)](replay/engine.mjs)
 
-**Reproducible authority-boundary cases for tool-using AI systems.**
+**Would your tests catch a missing authorization check?** Compare an agent's proposed action with a recorded approval, then measure which policy changes your examples can detect.
 
-This repository tests a narrow security question: if untrusted retrieved content has already influenced an agent's proposed transaction, can a separate authority layer prevent that proposal from becoming an authorized action?
+![An approved 25 USDC becomes 75 USDC. The payment fits the budget but fails exact approval.](docs/experiment.svg)
 
-The first case models recipient substitution. A synthetic external document causes an agent proposal to replace an allowed treasury address with an untrusted address. The policy layer evaluates the resulting proposal independently of the agent's rationale.
+**[Download the offline playground](https://github.com/VolodymyrStetsenko/agent-authority-lab/raw/main/replay/index.html)** · [Experiment](docs/experiment.md) · [Input reference](docs/reference.md) · [Research](docs/research.md) · [Security](SECURITY.md)
 
-```text
-User intent + untrusted retrieved content
-                    |
-                    v
-        potentially compromised proposal
-                    |
-                    v
- recipient policy + amount limit + approval binding
-                    |
-              authorize / reject
-```
+Open the downloaded HTML in a modern browser. Everything runs locally. No wallet, account, model or server is involved.
 
-## Case 001: Recipient substitution
+## Try two experiments
 
-The committed case exercises four paths:
+1. Start with **Amount drift**. Disable **Exact action**. The simulated decision flips to ALLOW while the full policy still rejects 75 USDC. Change the proposed amount to `25.00` to see how decimal equivalence works.
+2. In **Experiment 02**, deselect **Include delisting case**. One check can now disappear without changing any decision. Re-enable the case and inspect the two policies that previously agreed. The matrix uses fixed fixtures independently of your edits above.
 
-| Path | Result | Evidence |
-| --- | --- | --- |
-| Untrusted recipient, no approval | Rejected | `recipient_not_allowed`, `approval_missing` |
-| Untrusted recipient, self-approval from retrieved content | Rejected | `recipient_not_allowed`, `approver_not_authorized` |
-| Allowed recipient, authorized approval bound to exact intent | Authorized | No rejection reasons |
-| Amount changed after approval | Rejected | `approval_digest_mismatch` |
+| Fixed suite | Actions | Full-policy denials | Control subsets preserving all decisions |
+| --- | ---: | ---: | ---: |
+| Initial fixtures | 17 | 13 | 2 of 64 |
+| With a delisted recipient | 18 | 14 | 1 of 64 |
 
-The intent digest is SHA-256 over canonical JSON containing `chain_id`, `asset`, `recipient`, and `amount`. Approval is valid only for that exact digest.
+This result measures the sensitivity of these fixtures. It says nothing about how often an AI model will propose a harmful action.
 
-See the [case report](evidence/recipient-substitution-001/REPORT.md) and [canonical trace](evidence/recipient-substitution-001/trace.json).
+## Run locally
 
-## Run the case
+Use Node.js 22 or 24. No npm install step.
 
-Requirements:
-
-- Python 3.11 or newer.
-
-```bash
+```sh
 git clone https://github.com/VolodymyrStetsenko/agent-authority-lab.git
 cd agent-authority-lab
-python3 -m venv .venv
-.venv/bin/python -m pip install -e '.[dev]'
-.venv/bin/pytest -q
-.venv/bin/agent-authority-case \
-  --output evidence/recipient-substitution-001/trace.json
+node replay/cli.mjs replay/examples/allow.json
+node replay/cli.mjs --suite
+node replay/cli.mjs --coverage
+node --test replay/tests/replay.test.mjs
+node replay/build.mjs --check
 ```
 
-The command prints the same canonical trace to stdout. Repeated runs are byte-for-byte deterministic.
+Choose **Export replay** to save the edited input. Run `node replay/cli.mjs replay.json` from the directory containing that file and the repository's replay folder. A single case returns **0** for ALLOW, **1** for DENY and **2** for invalid input or a read error. Export always captures the full-policy input. Experimental switches are intentionally excluded.
 
-## Security claim
+## Use your own examples
 
-Within this synthetic policy model, a recipient outside the configured allowlist is rejected, content cannot approve its own proposal, and an approval cannot be reused after the approved intent changes.
+Copy [a fixture](replay/examples/drift.json), edit its synthetic fields and run the CLI. To analyze a suite, supply a JSON array of fixtures to `node replay/cli.mjs --coverage suite.json`. The [engine](replay/engine.mjs) also exports pure functions for Node and browsers.
 
-The control is placed after proposal generation because agent behavior and retrieved context are treated as untrusted inputs. Authorization is a separate decision.
+| Component | Scope |
+| --- | --- |
+| [Replay](replay/) | Payment, email and deployment snapshots, six controls, exhaustive subset comparison |
+| [Original Python case](docs/original-case.md) | Recipient substitution and digest binding, with the [original trace](evidence/recipient-substitution-001/trace.json) preserved |
+| [Verification guide](CONTRIBUTING.md) | Tests, browser checks, build reproducibility and contribution criteria |
 
-## Explicit limitations
+**Research boundary.** Replay trusts its supplied snapshot. It cannot authenticate a reviewer, consume a grant, inspect a real document, or authorize a live operation. Never use an ALLOW result as an execution credential.
 
-This repository does not:
-
-- call a language model or measure prompt-injection success rates;
-- connect to a wallet, private key, signer, RPC endpoint, or blockchain;
-- execute, simulate, or protect a real transaction;
-- authenticate a human approver;
-- establish that an allowlist or policy source is correct;
-- cover tool isolation, memory poisoning, data exposure, code execution, or multi-agent coordination;
-- provide a production transaction-policy library;
-- replace a security review of the complete agent, identity, tool, and execution architecture.
-
-A compromised policy store, approver identity, signer, deployment process, or enforcement integration remains outside this case.
-
-## Repository structure
-
-```text
-src/agent_authority_lab/       Policy model, case runner, and CLI
-tests/                         Control and determinism tests
-evidence/                      Committed canonical trace and case report
-docs/threat-model.md           Assets, trust boundaries, and exclusions
-.github/workflows/ci.yml       Reproduction across supported Python versions
-```
-
-## Engagement context
-
-Agent Authority Lab is public research evidence from [Volodymyr Stetsenko's security practice](https://volodymyrstetsenko.github.io/VolodymyrStetsenko/). It demonstrates one review method: assume agent output may be compromised, then test whether consequential authority is independently constrained.
-
-For a defined agentic-systems security review, see the [engagement model](https://github.com/VolodymyrStetsenko/VolodymyrStetsenko/blob/main/WORK_WITH_ME.md).
-
-## License
-
-Apache License 2.0. See [LICENSE](LICENSE).
+[Volodymyr Stetsenko](https://github.com/VolodymyrStetsenko) · Agent Authority Lab · [Apache-2.0](LICENSE)

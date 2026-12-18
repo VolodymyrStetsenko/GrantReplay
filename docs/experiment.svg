@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="308" viewBox="0 0 1100 308" role="img" aria-labelledby="title desc">
+<title id="title">AuthorityLens Replay</title>
+<desc id="desc">A change from 25 to 75 USDC fits the 100 USDC budget but violates the approval.</desc>
+<rect width="1100" height="308" rx="20" fill="#0b1420"/>
+<g font-family="system-ui,sans-serif" fill="#edf4fc">
+<g stroke="#64e3bd" stroke-width="3" fill="none"><circle cx="56" cy="53" r="18"/><circle cx="70" cy="53" r="18"/></g>
+<text x="106" y="62" font-size="28" font-weight="700">AuthorityLens <tspan fill="#64e3bd">Replay</tspan></text>
+<g font-family="monospace" fill="#a9bbcf" font-size="16" letter-spacing="1.5">
+<text x="1060" y="58" text-anchor="end">AGENT AUTHORITY LAB / 01</text>
+<text x="40" y="125">APPROVED</text><text x="387" y="125">PROPOSED</text><text x="770" y="125">FULL POLICY</text>
+</g>
+<g font-size="52" font-weight="650"><text x="38" y="187">25 USDC</text><text x="385" y="187" fill="#ff9b82">75 USDC</text><text x="768" y="187" fill="#ff9b82">DENY</text></g>
+<path stroke="#71859c" stroke-width="3" fill="none" d="M295 168h47m-12-12 12 12-12 12M647 168h47m-12-12 12 12-12 12"/>
+<path stroke="#2d3d50" d="M40 219h1020"/>
+<text font-size="21" x="40" y="269" fill="#64e3bd">✓ Within the 100 USDC budget</text>
+<text font-size="21" x="550" y="269" fill="#ff9b82">× Amount differs from the approved action</text>
+</g></svg>
