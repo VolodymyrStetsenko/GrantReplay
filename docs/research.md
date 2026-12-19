@@ -11,8 +11,8 @@ Reviewed 18 December 2026. These references inform the questions below. The proj
 | [AgentDojo](https://arxiv.org/abs/2406.13352) | Does the test set include useful behavior as well as denials? | No AgentDojo tasks or model success rates are reproduced. |
 | [AP2 agent authorization](https://github.com/google-agentic-commerce/AP2/blob/main/docs/ap2/agent_authorization.md) | Does a proposed payment still fit the user's approved terms? | Replay uses no AP2 wire format, signatures or verifier. |
 
-## Related work and name
+## Related work
 
-[AuthorityLens: Rethinking LLM-Based Agent Systems Through the Lens of Authority](https://arxiv.org/abs/2609.32378) studies authority across system configurations and participants. **AuthorityLens Replay** is an independent Agent Authority Lab project. It evaluates fixed action snapshots and the sensitivity of a test suite to omitted checks. It has no connection to the authors and does not reproduce their metrics.
+[AuthorityLens: Rethinking LLM-Based Agent Systems Through the Lens of Authority](https://arxiv.org/abs/2609.32378) studies authority across system configurations and participants. **GrantReplay** is an independent project by Volodymyr Stetsenko. It evaluates fixed action snapshots and the sensitivity of a test suite to omitted checks. It has no connection to the authors and does not reproduce their metrics.
 
 The practical contribution here is a small, inspectable [paired experiment](experiment.md) and a reusable coverage function. Exhaustive subset enumeration and testing by removing controls are established ideas. The result is confined to the published fixtures.

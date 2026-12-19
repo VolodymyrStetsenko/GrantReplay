@@ -1,14 +1,12 @@
-# AuthorityLens Replay
+# GrantReplay
 
-[![Local checks](https://img.shields.io/badge/verification-local-23445c)](CONTRIBUTING.md#local-checks)
-[![Apache License 2.0](https://img.shields.io/badge/license-Apache_2.0-64e3bd)](LICENSE)
-[![Offline](https://img.shields.io/badge/runtime_dependencies-0-64e3bd)](replay/engine.mjs)
+**Authorization testing for AI agents** &nbsp; · &nbsp; [Experiment](docs/experiment.md) &nbsp; · &nbsp; [Local verification](CONTRIBUTING.md#local-checks) &nbsp; · &nbsp; [Apache 2.0](LICENSE)
 
 **Would your tests catch a missing authorization check?** Compare an agent's proposed action with a recorded approval, then measure which policy changes your examples can detect.
 
 ![An approved 25 USDC becomes 75 USDC. The payment fits the budget but fails exact approval.](docs/experiment.svg)
 
-**[Download the offline playground](https://github.com/VolodymyrStetsenko/agent-authority-lab/raw/main/replay/index.html)** · [Experiment](docs/experiment.md) · [Input reference](docs/reference.md) · [Research](docs/research.md) · [Security](SECURITY.md)
+**[Download the offline playground](https://github.com/VolodymyrStetsenko/agent-authority-lab/raw/main/replay/index.html)** · [Input reference](docs/reference.md) · [Research](docs/research.md) · [Security](SECURITY.md)
 
 Open the downloaded HTML in a modern browser. Everything runs locally. No wallet, account, model or server is involved.
 
@@ -54,4 +52,4 @@ Copy [a fixture](replay/examples/drift.json), edit its synthetic fields and run 
 
 **Research boundary.** Replay trusts its supplied snapshot. It cannot authenticate a reviewer, consume a grant, inspect a real document, or authorize a live operation. Never use an ALLOW result as an execution credential.
 
-[Volodymyr Stetsenko](https://github.com/VolodymyrStetsenko) · Agent Authority Lab · [Apache-2.0](LICENSE)
+[Volodymyr Stetsenko](https://github.com/VolodymyrStetsenko) · Web3 & AI agent security · [Apache-2.0](LICENSE)
