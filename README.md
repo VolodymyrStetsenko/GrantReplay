@@ -1,6 +1,6 @@
 # AuthorityLens Replay
 
-[![CI](https://github.com/VolodymyrStetsenko/agent-authority-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/VolodymyrStetsenko/agent-authority-lab/actions/workflows/ci.yml)
+[![Local checks](https://img.shields.io/badge/verification-local-23445c)](CONTRIBUTING.md#local-checks)
 [![Apache License 2.0](https://img.shields.io/badge/license-Apache_2.0-64e3bd)](LICENSE)
 [![Offline](https://img.shields.io/badge/runtime_dependencies-0-64e3bd)](replay/engine.mjs)
 
@@ -8,7 +8,7 @@
 
 ![An approved 25 USDC becomes 75 USDC. The payment fits the budget but fails exact approval.](docs/experiment.svg)
 
-**[Download the offline playground (first build)](https://github.com/VolodymyrStetsenko/agent-authority-lab/raw/ba489835d8c421a9ffe93018337c10db932a831d/replay/index.html)** · [Experiment](docs/experiment.md) · [Input reference](docs/reference.md) · [Research](docs/research.md) · [Security](SECURITY.md)
+**[Download the offline playground](https://github.com/VolodymyrStetsenko/agent-authority-lab/raw/main/replay/index.html)** · [Experiment](docs/experiment.md) · [Input reference](docs/reference.md) · [Research](docs/research.md) · [Security](SECURITY.md)
 
 Open the downloaded HTML in a modern browser. Everything runs locally. No wallet, account, model or server is involved.
 
@@ -39,6 +39,8 @@ node replay/build.mjs --check
 ```
 
 Choose **Export replay** to save the edited input. Run `node replay/cli.mjs replay.json` from the directory containing that file and the repository's replay folder. A single case returns **0** for ALLOW, **1** for DENY and **2** for invalid input or a read error. Export always captures the full-policy input. Experimental switches are intentionally excluded.
+
+For a local verification pass with Python 3.11+ and Node.js 22+, run `python3 verify.py`. Add `--browser` to include Chrome. See [local checks](CONTRIBUTING.md#local-checks) for prerequisites and the manual export check.
 
 ## Use your own examples
 
