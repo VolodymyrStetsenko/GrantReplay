@@ -1,4 +1,4 @@
-# Contributing to Agent Authority Lab
+# Contributing to GrantReplay
 
 Use synthetic data only. Include an allowed example, a denial and the exact failed controls for a new rule. Explain what observation would change the result. Report sensitive issues through [the security policy](SECURITY.md).
 

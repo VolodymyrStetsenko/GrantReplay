@@ -1,6 +1,5 @@
-# Agent Authority Lab
+# Recipient substitution and approval binding
 
-[![CI](https://github.com/VolodymyrStetsenko/agent-authority-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/VolodymyrStetsenko/agent-authority-lab/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-0.1.0-111111)](../pyproject.toml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](../LICENSE)
 
@@ -44,8 +43,8 @@ Requirements:
 - Python 3.11 or newer.
 
 ```bash
-git clone https://github.com/VolodymyrStetsenko/agent-authority-lab.git
-cd agent-authority-lab
+git clone https://github.com/VolodymyrStetsenko/GrantReplay.git
+cd GrantReplay
 python3 -m venv .venv
 .venv/bin/python -m pip install -e '.[dev]'
 .venv/bin/pytest -q
@@ -88,7 +87,7 @@ docs/threat-model.md           Assets, trust boundaries, and exclusions
 
 ## Engagement context
 
-Agent Authority Lab is public research evidence from [Volodymyr Stetsenko's security practice](https://volodymyrstetsenko.github.io/VolodymyrStetsenko/). It demonstrates one review method: assume agent output may be compromised, then test whether consequential authority is independently constrained.
+This Python case is part of [Volodymyr Stetsenko's security practice](https://volodymyrstetsenko.github.io/VolodymyrStetsenko/). It demonstrates one review method: assume agent output may be compromised, then test whether consequential authority is independently constrained.
 
 For a defined agentic-systems security review, see the [engagement model](https://github.com/VolodymyrStetsenko/VolodymyrStetsenko/blob/main/WORK_WITH_ME.md).
 

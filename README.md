@@ -6,9 +6,9 @@
 
 ![An approved 25 USDC becomes 75 USDC. The payment fits the budget but fails exact approval.](docs/experiment.svg)
 
-**[Download the offline playground](https://github.com/VolodymyrStetsenko/agent-authority-lab/raw/main/replay/index.html)** · [Input reference](docs/reference.md) · [Research](docs/research.md) · [Security](SECURITY.md)
+**[Open the demo](https://volodymyrstetsenko.github.io/VolodymyrStetsenko/grantreplay/)** · [Offline HTML](https://github.com/VolodymyrStetsenko/GrantReplay/raw/main/replay/index.html) · [Input reference](docs/reference.md) · [Research](docs/research.md) · [Security](SECURITY.md)
 
-Open the downloaded HTML in a modern browser. Everything runs locally. No wallet, account, model or server is involved.
+Open the demo in your browser or download the HTML to work offline. Everything runs locally. No wallet, account, model or server is involved.
 
 ## Try two experiments
 
@@ -27,8 +27,8 @@ This result measures the sensitivity of these fixtures. It says nothing about ho
 Use Node.js 22 or 24. No npm install step.
 
 ```sh
-git clone https://github.com/VolodymyrStetsenko/agent-authority-lab.git
-cd agent-authority-lab
+git clone https://github.com/VolodymyrStetsenko/GrantReplay.git
+cd GrantReplay
 node replay/cli.mjs replay/examples/allow.json
 node replay/cli.mjs --suite
 node replay/cli.mjs --coverage
