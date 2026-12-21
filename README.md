@@ -52,4 +52,8 @@ Copy [a fixture](replay/examples/drift.json), edit its synthetic fields and run 
 
 **Research boundary.** Replay trusts its supplied snapshot. It cannot authenticate a reviewer, consume a grant, inspect a real document, or authorize a live operation. Never use an ALLOW result as an execution credential.
 
+## Related project
+
+[VS Security Lab](https://github.com/VolodymyrStetsenko/VS-Security-Lab) evaluates model decisions, policy enforcement and recorded effects across documents, token allowances and credits. Compare the three outcomes in the [interactive report](https://volodymyrstetsenko.github.io/VolodymyrStetsenko/lab/).
+
 [Volodymyr Stetsenko](https://github.com/VolodymyrStetsenko) · Web3 & AI agent security · [Apache-2.0](LICENSE)
